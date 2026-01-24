@@ -1,0 +1,19 @@
+import React from "react"
+import { Route, Routes, Navigate } from "react-router-dom"
+import EmployeeList from './EmployeeList.jsx'
+import EmployeeReport from './EmployeeReport.jsx'
+import EmployeeEdit from "./EmployeeEdit.jsx"
+
+export default function Contents() {
+  const NotFound = () => <h1>Page not Found</h1>
+
+  return (
+    <Routes>
+      <Route path="/employees" element={<EmployeeList />} />
+      <Route path="/edit/:id" element={<EmployeeEdit />} />
+      <Route path="/report" element={<EmployeeReport />} />
+      <Route path="/" element={<Navigate to="/employees" replace />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  )
+}
